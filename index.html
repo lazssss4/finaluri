@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>გემრიელი კუთხე - საფინალო პროექტი</title>
+    <link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container header-flex">
+            <div class="logo">Food<span>Zero</span></div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#hero">მთავარი</a></li>
+                    <li><a href="#menu">მენიუ</a></li>
+                    <li><a href="#contact">კონტაქტი</a></li>
+                </ul>
+            </nav>
+            <div class="burger-menu" id="burger-toggle">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero" class="hero-section">
+        <div class="container hero-content">
+            <h1>ჯანსაღი და გამორჩეული გემო</h1>
+            <p>დააგემოვნეთ ჩვენი შეფ-მზარეულების მიერ სიყვარულით მომზადებული კერძები.</p>
+            <a href="#menu" class="btn">იხილეთ მენიუ</a>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">ჩვენი მთავარი მენიუ</h2>
+            
+            <div id="users-container" class="grid-container">
+                <p class="loading">იტვირთება მონაცემები...</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="cookie-notice" class="cookie-banner hidden">
+        <p>ეს ვებ-გვერდი იყენებს ქუქი-ფაილებს მომსახურების გასაუმჯობესებლად. 
+            <button id="accept-cookies" class="btn-sm">ვეთანხმები</button>
+        </p>
+    </div>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">დაგვიკავშირდით</h2>
+            <form id="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="username">სახელი და გვარი *</label>
+                    <input type="text" id="username" placeholder="ჩაწერეთ სახელი">
+                    <span class="error-msg" id="name-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">ელ-ფოსტა *</label>
+                    <input type="email" id="email" placeholder="example@gmail.com">
+                    <span class="error-msg" id="email-error"></span>
+                </div>
+
+                <div class="form-group pass-wrapper">
+                    <label for="password">პაროლი (მინ. 6 სიმბოლო) *</label>
+                    <input type="password" id="password" placeholder="******">
+                    <button type="button" id="toggle-password" class="toggle-btn">ჩვენება</button>
+                    <span class="error-msg" id="pass-error"></span>
+                </div>
+
+                <button type="submit" class="btn submit-btn">გაგზავნა</button>
+                <div id="success-msg" class="success-text"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 FoodZero. ყველა უფლება დაცულია. დამზადებულია სასწავლო მიზნებისთვის.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

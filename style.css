@@ -1,0 +1,359 @@
+/* ბაზისური სტილები და ფონტი */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary-color: #ff4d4d;
+    --dark-color: #1a1a1a;
+    --light-color: #f9f9f9;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: var(--dark-color);
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+/* 1. HEADER & BURGER */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: transparent;
+    padding: 20px 0;
+    transition: background-color 0.4s ease, padding 0.4s ease;
+}
+
+header.scrolled {
+    background-color: var(--dark-color);
+    padding: 12px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+}
+
+.nav-menu ul li {
+    margin-left: 25px;
+}
+
+.nav-menu ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: color 0.3s ease; /* Hover Effect */
+}
+
+.nav-menu ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* ბურგერის ვიზუალი */
+.burger-menu {
+    display: none;
+    cursor: pointer;
+}
+
+.burger-menu .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+    transition: 0.4s;
+}
+
+/* 2. HERO SECTION */
+.hero-section {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease; /* Hover transition */
+}
+
+.btn:hover {
+    background-color: #e03e3e;
+    transform: translateY(-3px);
+}
+
+/* 3. API MENU SECTION (GRID) */
+.menu-section {
+    background-color: var(--light-color);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+    color: var(--dark-color);
+}
+
+.card p {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+/* 4. COOKIE BANNER */
+.cookie-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--dark-color);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    z-index: 2000;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.cookie-banner.hidden {
+    display: none;
+}
+
+.btn-sm {
+    background-color: var(--primary-color);
+    border: none;
+    color: white;
+    padding: 5px 15px;
+    margin-left: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+/* 5. CONTACT FORM */
+.contact-section {
+    background-color: white;
+}
+
+#contact-form {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--light-color);
+    padding: 40px;
+    border-radius: 8px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-color);
+}
+
+.pass-wrapper {
+    position: relative;
+}
+
+.toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 38px;
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.error-msg {
+    color: var(--primary-color);
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 5px;
+}
+
+.success-text {
+    color: green;
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.submit-btn {
+    width: 100%;
+}
+
+/* 6. FOOTER */
+footer {
+    background-color: var(--dark-color);
+    color: #888;
+    padding: 30px 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* =======================================================
+   RESPONSIVE / MEDIA QUERIES (1024px, 768px, 480px, 320px)
+   ======================================================= */
+
+@media (max-width: 1024px) {
+    .hero-content h1 { font-size: 3rem; }
+    section { padding: 60px 0; }
+}
+
+@media (max-width: 768px) {
+    /* ბურგერ მენიუს ლოგიკა */
+    .burger-menu {
+        display: block;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        top: -100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--dark-color);
+        padding: 40px 0;
+        transition: 0.4s ease;
+    }
+    
+    .nav-menu.active {
+        top: 70px; /* ჩამოიშლება ჰედერის ქვემოთ */
+    }
+    
+    .nav-menu ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .nav-menu ul li {
+        margin: 15px 0;
+    }
+
+    /* ბურგერის ანიმაცია (X-ად გადაქცევა) */
+    .burger-menu.open .bar:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
+    .burger-menu.open .bar:nth-child(2) { opacity: 0; }
+    .burger-menu.open .bar:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 { font-size: 2.2rem; }
+    .hero-content p { font-size: 1rem; }
+    .section-title { font-size: 2rem; }
+    #contact-form { padding: 20px; }
+}
+
+@media (max-width: 320px) {
+    .hero-content h1 { font-size: 1.8rem; }
+    .logo { font-size: 1.5rem; }
+    .btn { padding: 10px 20px; font-size: 0.9rem; }
+}
